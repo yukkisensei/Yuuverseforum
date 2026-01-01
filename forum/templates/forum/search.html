@@ -1,0 +1,30 @@
+﻿{% extends 'forum/base.html' %}
+
+{% block title %}Search · {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h1>Search</h1>
+  {% if query %}
+    <p class="meta">Results for "{{ query }}"</p>
+  {% endif %}
+</section>
+
+<section class="post-list">
+  {% for post in posts %}
+    <article class="post-card">
+      <h3><a href="{% url 'post-detail' post.id %}">{{ post.display_title }}</a></h3>
+      <div class="meta">
+        {{ post.author.username }} · {{ post.created_at|date:'M j, Y' }} · {{ post.display_language|upper }}
+      </div>
+      <p>{{ post.display_content|truncatechars:200 }}</p>
+    </article>
+  {% empty %}
+    {% if query %}
+      <p>No results found.</p>
+    {% else %}
+      <p>Search by title, content, or tags.</p>
+    {% endif %}
+  {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,15 @@
+﻿{% extends 'forum/base.html' %}
+
+{% block title %}Delete post · {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="form-card">
+  <h1>Delete post</h1>
+  <p>Are you sure you want to delete "{{ post.title }}"?</p>
+  <form method="post" class="actions">
+    {% csrf_token %}
+    <button class="btn btn-danger" type="submit">Delete</button>
+    <a class="btn" href="{% url 'post-detail' post.id %}">Cancel</a>
+  </form>
+</section>
+{% endblock %}

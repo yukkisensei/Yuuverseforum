@@ -1,0 +1,5 @@
+﻿Django>=4.2,<5.0
+Whitenoise>=6.6
+dj-database-url>=2.1
+Gunicorn>=21.2
+pycountry>=23.12

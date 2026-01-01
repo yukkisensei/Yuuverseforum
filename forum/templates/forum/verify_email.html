@@ -1,0 +1,19 @@
+﻿{% extends 'forum/base.html' %}
+
+{% block title %}Verify email · {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="form-card">
+  <h1>Verify email</h1>
+  <p>Enter the 6-digit code sent to your email. The code expires in 10 minutes.</p>
+  <form method="post" class="form-grid">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <label for="{{ form.code.id_for_label }}">Verification code</label>
+    {{ form.code }}
+
+    <button class="btn btn-primary" type="submit">Verify</button>
+  </form>
+</section>
+{% endblock %}

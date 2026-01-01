@@ -1,0 +1,27 @@
+﻿{% extends 'forum/base.html' %}
+
+{% block title %}Translation · {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="form-card">
+  <h1>Translation for "{{ post.title }}"</h1>
+  <form method="post" class="form-grid">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <label for="{{ form.language.id_for_label }}">Language</label>
+    {{ form.language }}
+
+    <label for="{{ form.title.id_for_label }}">Translated title</label>
+    {{ form.title }}
+
+    <label for="{{ form.content.id_for_label }}">Translated content</label>
+    {{ form.content }}
+
+    <label for="{{ form.is_ai.id_for_label }}">AI translation</label>
+    {{ form.is_ai }}
+
+    <button class="btn btn-primary" type="submit">Save translation</button>
+  </form>
+</section>
+{% endblock %}

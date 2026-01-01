@@ -1,0 +1,37 @@
+﻿{% extends 'forum/base.html' %}
+
+{% block title %}Profile · {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="form-card">
+  <h1>Account</h1>
+  <div class="meta">Email verified: {% if profile.email_verified %}Yes{% else %}No{% endif %}</div>
+
+  <form method="post" class="form-grid">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <label for="{{ form.display_name.id_for_label }}">Display name</label>
+    {{ form.display_name }}
+
+    <label for="{{ form.email.id_for_label }}">Email</label>
+    {{ form.email }}
+
+    <label for="{{ form.language.id_for_label }}">Language</label>
+    {{ form.language }}
+
+    <label for="{{ form.theme.id_for_label }}">Theme</label>
+    {{ form.theme }}
+
+    <button class="btn btn-primary" type="submit">Save</button>
+  </form>
+
+  {% if user.email and not profile.email_verified %}
+    <form method="post" action="{% url 'resend-verification' %}" class="actions">
+      {% csrf_token %}
+      <button class="btn" type="submit">Resend verification code</button>
+      <a class="btn" href="{% url 'verify-email' %}">Enter code</a>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}

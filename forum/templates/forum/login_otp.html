@@ -1,0 +1,19 @@
+﻿{% extends 'forum/base.html' %}
+
+{% block title %}Confirm login · {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="form-card">
+  <h1>Confirm login</h1>
+  <p>We sent a code to {{ user.email }}. Enter it to finish logging in.</p>
+  <form method="post" class="form-grid">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <label for="{{ form.code.id_for_label }}">Code</label>
+    {{ form.code }}
+
+    <button class="btn btn-primary" type="submit">Confirm</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+﻿{% extends 'forum/base.html' %}
+
+{% block title %}Sign up · {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="form-card">
+  <h1>Create account</h1>
+  <form method="post" class="form-grid">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <label for="{{ form.username.id_for_label }}">Username</label>
+    {{ form.username }}
+
+    <label for="{{ form.email.id_for_label }}">Email (optional)</label>
+    {{ form.email }}
+
+    <label for="{{ form.password1.id_for_label }}">Password</label>
+    {{ form.password1 }}
+
+    <label for="{{ form.password2.id_for_label }}">Confirm password</label>
+    {{ form.password2 }}
+
+    <button class="btn btn-primary" type="submit">Create account</button>
+  </form>
+</section>
+{% endblock %}

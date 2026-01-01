@@ -1,0 +1,36 @@
+﻿{% extends 'forum/base.html' %}
+
+{% block title %}{{ title }} · {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="form-card">
+  <h1>{{ title }}</h1>
+  <form method="post" class="form-grid">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <label for="{{ form.title.id_for_label }}">Title</label>
+    {{ form.title }}
+
+    <label for="{{ form.category.id_for_label }}">Category</label>
+    {{ form.category }}
+
+    <label for="{{ form.language.id_for_label }}">Language</label>
+    {{ form.language }}
+
+    <label>Tags</label>
+    <div class="tags">{{ form.tags }}</div>
+
+    <label for="new_tags">New tags (comma separated)</label>
+    <input id="new_tags" name="new_tags" type="text" placeholder="wiki, tips, news">
+
+    <label for="{{ form.content.id_for_label }}">Content</label>
+    {{ form.content }}
+
+    <div class="actions">
+      <button class="btn btn-primary" type="submit">{{ submit_label }}</button>
+      <a class="btn" href="{% url 'home' %}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}
